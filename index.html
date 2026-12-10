@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tarifler">
+<meta name="theme-color" content="#3d1d45">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Damla'ya Tarifler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+/* Düzen: telefon uygulaması. Üstte ince başlık, altta ikonlu sekme çubuğu; tek cesur öğe Bugün'deki patlıcan moru özet paneli, gerisi sade liste. */
+:root{--bg:#f4f3f6;--surface:#fff;--ink:#1d1a21;--muted:#6b6672;--line:#e7e4eb;--accent:#5a2a63;--accent-ink:#fff;--soft:#efeaf2;--protein:#a96f0d;--warn:#b3412c;--good:#2c7a4d;--hero:#3d1d45;--hero-ink:#fff;--hero-track:rgba(255,255,255,.2);--hero-pr:#f2bd62;
+--display:"Fraunces",Georgia,serif;--body:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141216;--surface:#1e1b22;--ink:#ece8f0;--muted:#a39dab;--line:#302b36;--accent:#cfa3d8;--accent-ink:#1c1220;--soft:#2a2530;--protein:#e3ad55;--warn:#f0917c;--good:#78cc96;--hero:#2f1836;--hero-ink:#f3eaf6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141216;--surface:#1e1b22;--ink:#ece8f0;--muted:#a39dab;--line:#302b36;--accent:#cfa3d8;--accent-ink:#1c1220;--soft:#2a2530;--protein:#e3ad55;--warn:#f0917c;--good:#78cc96;--hero:#2f1836;--hero-ink:#f3eaf6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums;padding-bottom:92px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+/* Üst başlık */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:10px}
+header h1{font:600 21px/1.2 var(--display);letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:13px;white-space:nowrap}
+#status{font-size:13px;color:var(--muted);margin:8px 2px 0}
+#status:empty{display:none}
+main{display:flex;flex-direction:column;gap:12px;padding-top:12px}
+
+/* Özet paneli */
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:18px 18px 20px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.hero-date{font:500 26px/1.15 var(--display)}
+.hero .seg{background:var(--hero-track);min-width:170px}
+.hero .seg button{color:var(--hero-ink);padding:7px 12px;font-size:14px}
+.hero .seg button[aria-pressed="true"]{background:var(--hero-ink);color:var(--hero);box-shadow:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.stat-l{font-size:13px;opacity:.8}
+.stat-n{font:500 34px/1.1 var(--display);margin:2px 0 8px}
+.stat-n span{font:500 14px var(--body);opacity:.8}
+.stat-s{font-size:12px;opacity:.75;margin-top:6px}
+.hero .bar{background:var(--hero-track);height:6px;margin:0}
+.hero .bar i{background:var(--hero-ink)}
+.hero .bar.pr i{background:var(--hero-pr)}
+
+/* Bölümler ve satırlar */
+.card{background:var(--surface);border-radius:16px;padding:4px 16px 6px}
+.card>h2{font:600 17px/1.3 var(--body);padding:12px 0 8px}
+.card.today>h2{color:var(--accent)}
+.card>.note,.card>.btn.wide,.card>.bar,.card>.seg{margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.row .txt{min-width:0;flex:1}
+.slot{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.name{font-weight:600;overflow-wrap:anywhere;line-height:1.3;margin:1px 0}
+.sub{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:0}
+.acts{display:flex;flex-direction:row-reverse;align-items:center;gap:2px}
+.ic{display:inline-flex}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn{width:40px;height:40px;border:0;background:transparent;border-radius:50%;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon-btn:active{background:var(--soft)}
+.tick{width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;color:transparent}
+.tick .ic{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);align-items:center;justify-content:center}
+.tick .ic svg{width:16px;height:16px;stroke-width:2.6}
+.tick.on{color:var(--accent-ink)}
+.tick.on .ic{background:var(--accent);border-color:var(--accent)}
+
+/* Düğmeler */
+.btn{border:0;background:var(--soft);color:var(--accent);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;min-height:44px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.wide{width:100%}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:9px 6px;font-weight:600;font-size:15px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+main>.seg{margin:2px 0}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+
+/* Hafta: kişi satırları */
+.pls{border-top:1px solid var(--line);padding:10px 0 8px;display:grid;gap:6px}
+.pl{display:grid;grid-template-columns:minmax(0,1.1fr) auto auto;gap:4px 12px;font-size:13px;color:var(--muted);align-items:baseline}
+.pl b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .ok,.pl .low{grid-column:1/-1}
+.pl .ok{color:var(--good)}
+.pl .low{color:var(--warn);font-weight:600}
+
+/* Formlar */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:10px}
+.form label,.prices label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);min-width:0}
+.form .full{grid-column:1/-1}
+input,select{background:var(--bg);border:1px solid transparent;border-radius:10px;padding:10px 12px;min-height:44px;width:100%;color:var(--ink)}
+input:focus,select:focus{border-color:var(--accent);outline:0}
+form.card>.btn.wide{margin-bottom:12px}
+
+/* Alışveriş */
+.item{border-top:1px solid var(--line);padding:4px 0 10px}
+.check{display:flex;gap:12px;align-items:center;padding:10px 0 6px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent);padding:0}
+.check span{flex:1;overflow-wrap:anywhere;font-weight:500}
+.check em{font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+.check.on span{text-decoration:line-through;color:var(--muted);font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-left:34px}
+.meta select{min-height:36px;padding:5px 10px;font-size:13px;width:auto;max-width:100%}
+details{flex:1 1 100%}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"  ›";font-weight:400}
+details[open]>summary::after{content:"  ‹"}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.recipe ul,.recipe ol{margin:4px 0 10px;padding-left:20px;font-size:14px}
+.recipe li{margin:4px 0}
+.stepper{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:14px}
+.stepper span{flex:1}
+.stepper button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);font-size:20px;font-weight:600;cursor:pointer;line-height:1}
+.stepper b{min-width:22px;text-align:center}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.tot b{white-space:nowrap;font-weight:600}
+.tot.best b{color:var(--good)}
+.tot+.note{padding-bottom:6px}
+
+/* Alt sekme çubuğu */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav div{max-width:560px;margin:0 auto;display:flex}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-weight:600;font-size:11px;padding:6px 2px;border-radius:10px}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current="page"]{color:var(--accent)}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:528px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;display:none;z-index:6}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Damla'ya Tarifler</h1><p id="range"></p></div></header>
+<div class="wrap">
+<p id="status" role="status">Kayıtlar yükleniyor…</p>
+<main id="main"><div class="card"><h2>Plan hazırlanıyor</h2><p class="note">Bu haftanın yemekleri birazdan burada.</p></div></main>
+</div>
+<div id="toast" role="alert"></div>
+<nav aria-label="Bölümler"><div>
+  <a href="#bugun" data-tab="bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>Bugün</a>
+  <a href="#hafta" data-tab="hafta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.2" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="17.5" r="1.1" fill="currentColor" stroke="none"/></svg>Hafta</a>
+  <a href="#alisveris" data-tab="alisveris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.6 9a2 2 0 0 1-2 1.6H7.6a2 2 0 0 1-2-1.6zM8.5 9.5l3.5-6 3.5 6"/></svg>Alışveriş</a>
+  <a href="#ayarlar" data-tab="ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18.5 7H20M4 17h1.5M11 17h9"/><circle cx="15.7" cy="7" r="2.3"/><circle cx="8.2" cy="17" r="2.3"/></svg>Ayarlar</a>
+</div></nav>
+<script>
+/* Malzemeler: [birim, reyon, ad] */
+const ING={
+yumurta:['adet','Süt ve yumurta','Yumurta'],peynir:['g','Süt ve yumurta','Beyaz peynir'],kasar:['g','Süt ve yumurta','Kaşar peyniri'],lor:['g','Süt ve yumurta','Lor peyniri'],
+yogurt:['g','Süt ve yumurta','Yoğurt'],suzme:['g','Süt ve yumurta','Süzme yoğurt'],sut:['ml','Süt ve yumurta','Süt'],ayran:['ml','Süt ve yumurta','Ayran'],kefir:['ml','Süt ve yumurta','Kefir'],tereyag:['g','Süt ve yumurta','Tereyağı'],
+tavuk:['g','Et, tavuk, balık','Tavuk göğsü'],but:['g','Et, tavuk, balık','Tavuk but'],kusbasi:['g','Et, tavuk, balık','Dana kuşbaşı'],kiyma:['g','Et, tavuk, balık','Dana kıyma'],somon:['g','Et, tavuk, balık','Somon'],ton:['kutu','Et, tavuk, balık','Ton balığı'],
+domates:['g','Sebze ve meyve','Domates'],biber:['g','Sebze ve meyve','Sivri biber'],sogan:['g','Sebze ve meyve','Kuru soğan'],salatalik:['g','Sebze ve meyve','Salatalık'],marul:['g','Sebze ve meyve','Marul'],havuc:['g','Sebze ve meyve','Havuç'],patates:['g','Sebze ve meyve','Patates'],patlican:['g','Sebze ve meyve','Patlıcan'],brokoli:['g','Sebze ve meyve','Brokoli'],ispanak:['g','Sebze ve meyve','Ispanak'],tazefasulye:['g','Sebze ve meyve','Taze fasulye'],muz:['adet','Sebze ve meyve','Muz'],elma:['adet','Sebze ve meyve','Elma'],
+kurufasulye:['g','Bakliyat ve tahıl','Kuru fasulye'],nohut:['g','Bakliyat ve tahıl','Nohut'],kmercimek:['g','Bakliyat ve tahıl','Kırmızı mercimek'],ymercimek:['g','Bakliyat ve tahıl','Yeşil mercimek'],pirinc:['g','Bakliyat ve tahıl','Pirinç'],bulgur:['g','Bakliyat ve tahıl','Bulgur'],yulaf:['g','Bakliyat ve tahıl','Yulaf ezmesi'],ekmek:['dilim','Bakliyat ve tahıl','Tam buğday ekmeği'],leblebi:['g','Bakliyat ve tahıl','Leblebi'],
+zeytinyagi:['ml','Diğer','Zeytinyağı'],zeytin:['g','Diğer','Zeytin'],salca:['g','Diğer','Domates salçası'],ceviz:['g','Diğer','Ceviz'],badem:['g','Diğer','Badem'],bal:['g','Diğer','Bal'],misir:['g','Diğer','Konserve mısır'],
+makarna:['g','Bakliyat ve tahıl','Makarna'],kuskus:['g','Bakliyat ve tahıl','Kuskus'],galeta:['g','Bakliyat ve tahıl','Galeta unu'],mantar:['g','Sebze ve meyve','Mantar'],kabak:['g','Sebze ve meyve','Kabak'],kapya:['g','Sebze ve meyve','Kapya biber'],limon:['adet','Sebze ve meyve','Limon'],krema:['ml','Süt ve yumurta','Krema'],levrek:['g','Et, tavuk, balık','Levrek']};
+const CATS=['Et, tavuk, balık','Süt ve yumurta','Sebze ve meyve','Bakliyat ve tahıl','Diğer'];
+/* Yemekler: 1 porsiyon için yaklaşık kalori (k), protein gramı (p) ve malzeme (i). t: k=kahvaltı, a=ana yemek, s=ara öğün */
+const MEALS=[
+{id:'menemen',t:'k',n:'Menemen ve ekmek',k:330,p:18,i:{yumurta:2,domates:150,biber:50,zeytinyagi:10,ekmek:1}},
+{id:'omlet',t:'k',n:'Peynirli omlet ve ekmek',k:400,p:29,i:{yumurta:3,peynir:40,ekmek:1}},
+{id:'serpme',t:'k',n:'Yumurtalı kahvaltı tabağı',k:480,p:28,i:{yumurta:2,peynir:60,zeytin:30,domates:100,salatalik:100,ekmek:2}},
+{id:'yulaf',t:'k',n:'Sütlü yulaf, muz ve ceviz',k:480,p:18,i:{yulaf:60,sut:250,muz:1,ceviz:15}},
+{id:'tost',t:'k',n:'Kaşarlı tost ve ayran',k:420,p:24,i:{ekmek:2,kasar:50,ayran:250}},
+{id:'cilbir',t:'k',n:'Çılbır ve ekmek',k:400,p:24,i:{yumurta:2,yogurt:200,tereyag:10,ekmek:1}},
+{id:'kurufasulye',t:'a',n:'Etli kuru fasulye ve pilav',k:620,p:35,i:{kurufasulye:80,kusbasi:50,sogan:50,salca:15,pirinc:60}},
+{id:'tavuksote',t:'a',n:'Tavuk sote ve bulgur pilavı',k:560,p:50,i:{tavuk:180,biber:80,domates:100,sogan:50,zeytinyagi:10,bulgur:60}},
+{id:'kofte',t:'a',n:'Izgara köfte ve piyaz',k:560,p:40,i:{kiyma:150,sogan:40,kurufasulye:50,domates:80}},
+{id:'mercimektavuk',t:'a',n:'Mercimek çorbası, ızgara tavuk, salata',k:520,p:50,i:{kmercimek:60,tavuk:150,sogan:40,havuc:40,marul:80,zeytinyagi:10}},
+{id:'nohut',t:'a',n:'Etli nohut ve pilav',k:640,p:34,i:{nohut:80,kusbasi:50,sogan:50,salca:15,pirinc:60}},
+{id:'somon',t:'a',n:'Fırın somon, patates ve brokoli',k:600,p:42,i:{somon:180,patates:200,brokoli:150,zeytinyagi:10}},
+{id:'karniyarik',t:'a',n:'Karnıyarık ve cacık',k:520,p:30,i:{patlican:250,kiyma:100,domates:100,sogan:50,yogurt:150,salatalik:80}},
+{id:'tazefasulye',t:'a',n:'Etli taze fasulye, bulgur ve yoğurt',k:520,p:34,i:{tazefasulye:250,kusbasi:80,domates:100,sogan:50,bulgur:50,yogurt:150}},
+{id:'tavukpilav',t:'a',n:'Tavuklu nohutlu pilav ve ayran',k:600,p:42,i:{tavuk:120,pirinc:70,nohut:30,ayran:250}},
+{id:'yesilmercimek',t:'a',n:'Yeşil mercimek, bulgur ve yoğurt',k:560,p:32,i:{ymercimek:80,sogan:50,havuc:50,salca:10,bulgur:40,yogurt:200}},
+{id:'firintavuk',t:'a',n:'Fırın tavuk but ve patates',k:620,p:42,i:{but:250,patates:200,zeytinyagi:10,marul:80}},
+{id:'ispanak',t:'a',n:'Yumurtalı ıspanak, yoğurt ve ekmek',k:480,p:30,i:{ispanak:300,yumurta:2,sogan:40,yogurt:200,ekmek:2}},
+{id:'izmirkofte',t:'a',n:'İzmir köfte ve yoğurt',k:560,p:34,i:{kiyma:130,patates:150,domates:100,biber:50,yogurt:100}},
+{id:'tonsalata',t:'a',n:'Ton balıklı salata ve ekmek',k:460,p:36,i:{ton:1,marul:100,domates:100,misir:40,zeytinyagi:10,ekmek:2}},
+{id:'yogurtceviz',t:'s',n:'Yoğurt, ceviz ve bal',k:290,p:11,i:{yogurt:200,ceviz:20,bal:10}},
+{id:'elmabadem',t:'s',n:'Elma ve badem',k:240,p:6,i:{elma:1,badem:25}},
+{id:'lormuz',t:'s',n:'Lor peyniri ve muz',k:260,p:22,i:{lor:150,muz:1}},
+{id:'kefirmuz',t:'s',n:'Kefir ve muz',k:250,p:9,i:{kefir:250,muz:1}},
+{id:'suzmeyulaf',t:'s',n:'Süzme yoğurt ve yulaf',k:250,p:17,i:{suzme:150,yulaf:30}},
+{id:'yumurtadomates',t:'s',n:'Haşlanmış yumurta ve domates',k:170,p:13,i:{yumurta:2,domates:100}},
+{id:'leblebiayran',t:'s',n:'Leblebi ve ayran',k:240,p:14,i:{leblebi:40,ayran:250}},
+{id:'ispanyolomlet',t:'k',n:'İspanyol omleti',k:430,p:22,i:{yumurta:3,patates:150,sogan:40,zeytinyagi:10}},
+{id:'mantarliomlet',t:'k',n:'Fransız usulü mantarlı omlet',k:430,p:30,i:{yumurta:3,mantar:80,kasar:30,tereyag:5,ekmek:1}},
+{id:'pankek',t:'k',n:'Yulaflı muzlu pankek',k:480,p:22,i:{yulaf:60,yumurta:2,muz:1,sut:50,bal:10}},
+{id:'bolonez',t:'a',n:'Spagetti bolonez',k:620,p:36,i:{makarna:90,kiyma:100,domates:150,sogan:40,salca:10,zeytinyagi:5}},
+{id:'tavuklumakarna',t:'a',n:'Kremalı mantarlı tavuklu makarna',k:640,p:45,i:{makarna:80,tavuk:120,mantar:100,krema:50}},
+{id:'yunansalata',t:'a',n:'Yunan salatası ve ızgara tavuk',k:560,p:50,i:{tavuk:150,domates:150,salatalik:100,peynir:60,zeytin:30,zeytinyagi:10,ekmek:1}},
+{id:'ratatuy',t:'a',n:'Ratatuy ve fırın tavuk',k:480,p:42,i:{patlican:150,kabak:150,kapya:80,domates:150,sogan:40,zeytinyagi:10,tavuk:150}},
+{id:'musakka',t:'a',n:'Yunan usulü musakka',k:600,p:36,i:{patlican:250,kiyma:110,patates:100,domates:100,sut:100,kasar:30,sogan:40}},
+{id:'stroganof',t:'a',n:'Dana stroganof ve pilav',k:660,p:40,i:{kusbasi:130,mantar:100,sogan:50,krema:50,pirinc:60}},
+{id:'gulas',t:'a',n:'Macar gulaşı',k:560,p:38,i:{kusbasi:130,patates:200,kapya:80,sogan:60,salca:15}},
+{id:'limonlutavuk',t:'a',n:'Akdeniz usulü limonlu tavuk ve kuskus',k:560,p:48,i:{tavuk:170,kuskus:60,limon:0.5,kabak:100,zeytinyagi:10}},
+{id:'risotto',t:'a',n:'Mantarlı risotto ve ızgara tavuk',k:620,p:44,i:{pirinc:70,mantar:120,sogan:40,kasar:20,tereyag:10,tavuk:120}},
+{id:'snitzel',t:'a',n:'Tavuk şnitzel ve patates salatası',k:620,p:48,i:{tavuk:160,yumurta:0.5,galeta:30,patates:200,sogan:30,zeytinyagi:10}},
+{id:'isveckofte',t:'a',n:'İsveç köftesi ve patates püresi',k:640,p:34,i:{kiyma:130,krema:50,patates:200,sut:50,sogan:30}},
+{id:'levrek',t:'a',n:'Akdeniz usulü fırın levrek',k:500,p:40,i:{levrek:200,patates:150,domates:100,limon:0.5,zeytinyagi:10}},
+{id:'hunkar',t:'a',n:'Hünkar beğendi',k:620,p:40,i:{kusbasi:130,patlican:250,sut:100,kasar:30,tereyag:10,domates:80}},
+{id:'tavuksis',t:'a',n:'Tavuk şiş, bulgur ve cacık',k:580,p:52,i:{tavuk:180,kapya:60,bulgur:60,yogurt:150,salatalik:80}},
+{id:'alinazik',t:'a',n:'Ali Nazik ve bulgur',k:600,p:36,i:{kiyma:120,patlican:250,yogurt:150,tereyag:10,bulgur:40}},
+{id:'guvec',t:'a',n:'Etli sebzeli güveç',k:520,p:36,i:{kusbasi:120,patates:150,patlican:100,kapya:60,domates:100,sogan:40}},
+{id:'mucver',t:'a',n:'Fırın kabak mücveri ve yoğurt',k:460,p:28,i:{kabak:250,yumurta:2,peynir:50,galeta:20,yogurt:150}},
+{id:'parfe',t:'s',n:'Yoğurtlu parfe',k:300,p:22,i:{suzme:200,bal:10,ceviz:15,yulaf:20}},
+{id:'tonkanepe',t:'s',n:'Ton balıklı kanepe',k:180,p:18,i:{ton:0.5,ekmek:1,salatalik:50}},
+{id:'suzmeelma',t:'s',n:'Süzme yoğurt ve elma',k:220,p:15,i:{suzme:150,elma:1}}];
+const M={};MEALS.forEach(m=>M[m.id]=m);
+const SLOTS=[['k','Kahvaltı','k'],['o','Öğle','a'],['a','Akşam','a'],['s','Ara öğün','s']];
+const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const DEF={people:[{name:'Baran',kcal:2400,protein:130},{name:'Damla',kcal:1900,protein:100}]};
+
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+const ICONS={check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',shuffle:'<svg viewBox="0 0 24 24"><path d="M3 7h3.5c5.5 0 5 10 10.500 10H20M17 14l3 3-3 3M3 17h3.5c1.300 0 2.200-.6 3-1.600M13.500 8.600C14.300 7.600 15.200 7 16.500 7H20M17 4l3 3-3 3"/></svg>'};
+function ic(n){const e=document.createElement('span');e.className='ic';e.setAttribute('aria-hidden','true');e.innerHTML=ICONS[n];return e;}
+function stat(label,left,unit,val,target,cls){const pct=Math.min(100,target?val/target*100:0);return h('div',{class:'stat'},h('div',{class:'stat-l'},label),h('div',{class:'stat-n'},nf(left),h('span',null,' '+unit)),h('div',{class:'bar '+cls},h('i',{style:'width:'+pct+'%'})),h('div',{class:'stat-s'},nf(val)+' / '+nf(target)+' '+unit));}
+const nf=n=>Math.round(n).toLocaleString('tr-TR');
+const pf=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:2});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date(),TODAY=iso(now),TI=(now.getDay()+6)%7;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-TI),WK=iso(mon);
+const sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6);
+document.getElementById('range').textContent=mon.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' – '+sun.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+
+function rng(seed){let a=0;for(const c of seed)a=(Math.imul(a,31)+c.charCodeAt(0))|0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function genDay(rnd,people,used){const pick=t=>{const l=MEALS.filter(m=>m.t===t);return l[Math.floor(rnd()*l.length)].id;};let best=null,bs=-9;
+  for(let t=0;t<80;t++){const c={k:pick('k'),o:pick('a'),a:pick('a'),s:pick('s')};if(c.o===c.a)continue;
+    let K=0,P=0;for(const s of SLOTS){K+=M[c[s[0]]].k;P+=M[c[s[0]]].p;}
+    let sc=Math.min(1.15,...people.map(pp=>(P*pp.kcal/K)/pp.protein));if(used.has(c.o))sc-=.3;if(used.has(c.a))sc-=.3;sc+=rnd()*.05;if(sc>bs){bs=sc;best=c;}}
+  return best;}
+function genPlan(rnd,people){const used=new Set(),plan={};for(let d=0;d<7;d++){plan[d]=genDay(rnd,people,used);used.add(plan[d].o);used.add(plan[d].a);}return plan;}
+
+const S={settings:DEF,week:null,log:{p0:[],p1:[]},tab:'bugun',person:0,prices:{p:{},pick:{}},shopView:'reyon'};
+let db=null,basePlan=null;
+const people=()=>S.settings.people;
+function plan(){if(S.week&&S.week.plan)return S.week.plan;if(!basePlan)basePlan=genPlan(rng(WK),people());return basePlan;}
+function dayInfo(d){let K=0,P=0;for(const s of SLOTS){const m=M[d[s[0]]];if(m){K+=m.k;P+=m.p;}}
+  return people().map(pp=>{const s=K?Math.min(2,Math.max(.5,Math.round(pp.kcal/K/.05)*.05)):1;return{s,k:K*s,p:P*s,ok:P*s>=pp.protein-2,gap:pp.protein-P*s};});}
+
+/* Tarifler: kısa adımlar */
+const R={
+menemen:['Biberleri zeytinyağında 2-3 dakika çevir.','Doğranmış domatesi ekle, suyunu çekene kadar pişir.','Yumurtaları kır, hafifçe karıştır, 2 dakika sonra ocaktan al. Ekmekle servis et.'],
+omlet:['Yumurtaları çırp, tuz ve karabiber ekle.','Yağlanmış tavaya dök, kısık ateşte altı tutana kadar pişir.','Ufalanmış peyniri üstüne serp, ikiye katla, 1 dakika daha pişir.'],
+serpme:['Yumurtaları kaynar suda 8-9 dakika haşla.','Domates ve salatalığı dilimle.','Peynir, zeytin ve ekmekle tabağa diz.'],
+yulaf:['Yulafı sütle tencereye al, kısık ateşte 5 dakika karıştırarak pişir.','Kaseye al, dilimlenmiş muz ve cevizi üstüne ekle.'],
+tost:['Kaşarı iki dilim ekmeğin arasına koy.','Tost makinesinde ya da tavada iki yüzü kızarana kadar pişir.','Ayranla servis et.'],
+cilbir:['Yoğurdu oda sıcaklığına getir, istersen ezilmiş sarımsak ekle ve tabağa yay.','Sirkeli kaynar suya yumurtaları tek tek kır, 3 dakika pişir.','Yumurtaları yoğurdun üstüne al, eritilmiş tereyağı ve pul biber gezdir.'],
+kurufasulye:['Fasulyeyi bir gece önceden suda beklet.','Eti soğanla kavur, salçayı ekle.','Fasulyeyi ve sıcak suyu ekle, kısık ateşte 1-1,5 saat (düdüklüde 30 dakika) pişir.','Pirinci yıka, 1,5 katı suyla demlenene kadar pişir.'],
+tavuksote:['Kuşbaşı doğranmış tavuğu zeytinyağında yüksek ateşte suyunu çekene kadar pişir.','Soğan ve biberi ekle, 3-4 dakika çevir.','Domatesi ve baharatı ekle, 10 dakika pişir.','Bulguru 2 katı sıcak suyla kısık ateşte suyunu çekene kadar pişir.'],
+kofte:['Kıymayı rendelenmiş soğan, tuz, karabiber ve kimyonla yoğur, 20 dakika dinlendir.','Köfteleri şekillendir, ızgarada ya da tavada her yüzü 3-4 dakika pişir.','Haşlanmış fasulyeyi domates ve soğanla karıştır, limon ve zeytinyağı ile tatlandır.'],
+mercimektavuk:['Mercimek, soğan ve havucu suyla 20 dakika haşla, blenderdan geçir.','Tavuğu tuz, karabiber ve kekikle ovala, ızgarada her yüzü 5-6 dakika pişir.','Marulu doğra, zeytinyağı ve limonla karıştır.'],
+nohut:['Nohudu bir gece önceden suda beklet.','Eti soğanla kavur, salçayı ekle.','Nohudu ve sıcak suyu ekle, yumuşayana kadar 1-1,5 saat (düdüklüde 35 dakika) pişir.','Pirinci yıka, 1,5 katı suyla demlenene kadar pişir.'],
+somon:['Fırını 200 dereceye ısıt.','Patatesi dilimle, zeytinyağı ve tuzla tepsiye diz, 15 dakika pişir.','Somonu ve brokoliyi tepsiye ekle, 12-15 dakika daha pişir.'],
+karniyarik:['Patlıcanları alacalı soy, fırında ya da tavada yumuşat.','Kıymayı soğanla kavur, domatesi ekle.','Patlıcanları ortadan yar, harcı doldur, 180 derecede 25 dakika pişir.','Yoğurdu rendelenmiş salatalık ve az suyla karıştırıp cacık yap.'],
+tazefasulye:['Eti soğanla kavur.','Ayıklanmış fasulyeyi ve domatesi ekle, az sıcak suyla 35-40 dakika pişir.','Bulguru 2 katı sıcak suyla kısık ateşte pişir.','Yoğurtla servis et.'],
+tavukpilav:['Tavuğu haşla, didikle; suyunu ayır.','Pirinci az yağda kavur, haşlanmış nohudu ekle.','1,5 katı tavuk suyuyla demlenene kadar pişir, tavuğu üstüne koy.','Ayranla servis et.'],
+yesilmercimek:['Soğanı ve havucu kavur, salçayı ekle.','Yıkanmış mercimeği ve sıcak suyu ekle, 30-35 dakika pişir.','Bulguru 2 katı sıcak suyla kısık ateşte pişir.','Yoğurtla servis et.'],
+firintavuk:['Fırını 200 dereceye ısıt.','Butları ve elma dilimi patatesi zeytinyağı, tuz, kekik ve pul biberle harmanla.','Tepsiye diz, 45-50 dakika üstü kızarana kadar pişir.','Marulu limonla salata yap.'],
+ispanak:['Soğanı kavur, yıkanıp doğranmış ıspanağı ekle, sönene kadar pişir.','Ortasına çukurlar aç, yumurtaları kır, kapağı kapatıp 3-4 dakika pişir.','Yoğurt ve ekmekle servis et.'],
+izmirkofte:['Kıymayı tuz ve baharatla yoğur, parmak köfteler yap, tavada hafifçe mühürle.','Patatesi elma dilimi doğra, hafifçe kızart.','Köfte, patates, domates ve biberi tepsiye diz, salçalı sıcak su ekle.','190 derecede 30 dakika pişir, yoğurtla servis et.'],
+tonsalata:['Marul ve domatesi doğra.','Süzülmüş ton balığı ve mısırı ekle.','Zeytinyağı ve limonla karıştır, ekmekle servis et.'],
+yogurtceviz:['Yoğurdu kaseye al.','Cevizi kır, üstüne ekle, balı gezdir.'],
+elmabadem:['Elmayı dilimle, bademle birlikte ye.'],
+lormuz:['Loru kaseye al, dilimlenmiş muzu üstüne ekle. İstersen tarçın serp.'],
+kefirmuz:['Kefir ve muzu blenderdan geçir ya da ayrı ayrı tüket.'],
+suzmeyulaf:['Süzme yoğurdu yulafla karıştır, 5 dakika beklet.'],
+yumurtadomates:['Yumurtaları kaynar suda 8-9 dakika haşla.','Domatesi dilimle, tuz ve kekikle servis et.'],
+leblebiayran:['Hazır tüketilir; pişirme gerekmez.'],
+ispanyolomlet:['Patatesi ince dilimle, soğanla birlikte zeytinyağında kısık ateşte yumuşat.','Çırpılmış yumurtayla karıştır, tavaya geri dök.','Altı tutunca tabak yardımıyla çevir, diğer yüzünü de pişir.'],
+mantarliomlet:['Mantarı tereyağında suyunu çekene kadar sotele.','Çırpılmış yumurtayı tavaya dök, kısık ateşte pişir.','Mantarı ve rendelenmiş kaşarı ortasına koy, ikiye katla. Ekmekle servis et.'],
+pankek:['Yulafı blenderda un haline getir.','Yumurta, ezilmiş muz ve sütle karıştır.','Yağlanmış tavada küçük pankekler halinde iki yüzünü pişir, bal gezdir.'],
+bolonez:['Soğanı zeytinyağında kavur, kıymayı ekleyip rengi dönene kadar pişir.','Rendelenmiş domates ve salçayı ekle, kısık ateşte 20 dakika pişir.','Makarnayı tuzlu suda haşla, sosla karıştır.'],
+tavuklumakarna:['Makarnayı haşla, bir bardak suyunu ayır.','Tavuğu şeritler halinde yüksek ateşte pişir, mantarı ekle.','Kremayı ve biraz makarna suyunu ekle, 3-4 dakika kaynat.','Makarnayla karıştır, karabiber serp.'],
+yunansalata:['Tavuğu kekik, tuz ve zeytinyağıyla ovala, ızgarada her yüzü 5-6 dakika pişir.','Domates ve salatalığı iri doğra, zeytin ve küp beyaz peyniri ekle.','Zeytinyağı ve kekikle tatlandır, ekmekle servis et.'],
+ratatuy:['Fırını 200 dereceye ısıt.','Patlıcan, kabak, biber ve domatesi dilimle; soğan, zeytinyağı, kekik ve tuzla harmanla.','Tavuğu baharatla, sebzelerle aynı tepsiye koy.','35-40 dakika pişir.'],
+musakka:['Patlıcan ve patatesi dilimle, fırında ya da tavada hafifçe pişir.','Kıymayı soğan ve domatesle kavur.','Tepsiye patates, patlıcan ve kıymayı kat kat diz.','Sütü az unla koyulaştırıp üstüne dök, kaşar serp, 180 derecede 30 dakika pişir.'],
+stroganof:['Eti ince şeritler halinde doğra, yüksek ateşte mühürle ve kenara al.','Soğan ve mantarı aynı tavada sotele.','Eti geri ekle, kremayı ve bir çay kaşığı hardalı kat, 5 dakika pişir.','Pirinci 1,5 katı suyla demlenene kadar pişir.'],
+gulas:['Eti soğanla kavur, salçayı ve bolca tatlı toz biberi ekle.','Sıcak su ekle, kısık ateşte 1 saat pişir.','Küp doğranmış patates ve kapya biberi ekle, 25 dakika daha pişir.'],
+limonlutavuk:['Tavuğu limon suyu, zeytinyağı, sarımsak ve kekikle 20 dakika marine et.','Tavada ya da fırında pişir; dilimlenmiş kabağı yanına ekle.','Kuskusu eşit miktarda kaynar suyla 5 dakika demle, çatalla havalandır.'],
+risotto:['Soğanı tereyağında kavur, pirinci ekleyip 1 dakika çevir.','Mantarı ekle; sıcak suyu kepçe kepçe ekleyerek 18-20 dakika karıştırarak pişir.','Ocaktan alıp kaşarı karıştır.','Tavuğu ızgarada pişirip üstüne dilimle.'],
+snitzel:['Tavuğu döverek incelt, çırpılmış yumurtaya ve galeta ununa bula.','Az yağda her yüzünü 3-4 dakika kızart ya da 200 derece fırında 20 dakika pişir.','Haşlanmış patatesi soğan, zeytinyağı ve limonla karıştır.'],
+isveckofte:['Kıymayı rendelenmiş soğan, tuz ve karabiberle yoğur, küçük köfteler yap.','Tavada her yanını kızart.','Kremayı ve az suyu ekle, 5 dakika kaynat.','Patatesi haşla, sütle ezerek püre yap.'],
+levrek:['Fırını 200 dereceye ısıt.','Patatesi dilimle, zeytinyağıyla tepsiye diz, 15 dakika pişir.','Levreği, domates ve limon dilimlerini üstüne koy, 15-18 dakika daha pişir.'],
+hunkar:['Eti domatesle kısık ateşte yumuşayana kadar pişir.','Patlıcanları közle, soy ve ince kıy.','Tereyağında bir kaşık unu kavur, sütü ekle, patlıcanı ve kaşarı katıp koyulaştır.','Beğendinin üstüne eti koy.'],
+tavuksis:['Tavuğu yoğurt, salça ve baharatla 30 dakika marine et.','Kapya biberle şişe diz, ızgarada ya da fırında çevirerek pişir.','Bulguru 2 katı sıcak suyla pişir.','Yoğurdu rendelenmiş salatalıkla karıştırıp cacık yap.'],
+alinazik:['Patlıcanları közle, soy, ez ve sarımsaklı yoğurtla karıştır.','Kıymayı tereyağında kavur, tuz ve pul biber ekle.','Kıymayı patlıcanlı yoğurdun üstüne koy.','Bulguru 2 katı sıcak suyla pişir.'],
+guvec:['Eti soğanla kavur.','Küp doğranmış patates, patlıcan, biber ve domatesi ekle.','Bir bardak sıcak su ekle, güveçte ya da tencerede kısık ateşte 50-60 dakika pişir.'],
+mucver:['Kabağı rendele, suyunu iyice sık.','Yumurta, ufalanmış peynir, galeta unu ve dereotuyla karıştır.','Yağlı kağıtlı tepsiye yay, 190 derecede 30 dakika pişir.','Yoğurtla servis et.'],
+parfe:['Bardağa süzme yoğurt, yulaf ve cevizi kat kat koy.','Üstüne bal gezdir.'],
+tonkanepe:['Ton balığını süz, ekmeğin üstüne yay.','Salatalık dilimleriyle servis et.'],
+suzmeelma:['Elmayı küp doğra, süzme yoğurtla karıştır. İstersen tarçın serp.']};
+function recipe(m,mult,d,slot){const g=gOf(d,slot),key=d+'-'+slot,tot=mult+g;
+  const ing=Object.keys(m.i).map(k=>{const u=ING[k][0],x=m.i[k]*tot;return h('li',null,ING[k][2]+': '+(u==='g'||u==='ml'?Math.round(x/5)*5:pf(Math.round(x*2)/2))+' '+u);});
+  const det=h('details',{class:'recipe'},h('summary',null,'Tarif ve malzemeler'+(g?' · '+g+' misafir':'')),
+    h('div',{class:'stepper'},h('span',null,'Misafir sayısı'),h('button',{type:'button','aria-label':'Misafir sayısını azalt',onclick:()=>setGuests(d,slot,g-1)},'−'),h('b',{'aria-live':'polite'},g),h('button',{type:'button','aria-label':'Misafir sayısını artır',onclick:()=>setGuests(d,slot,g+1)},'+')),
+    h('p',{class:'note'},g?'İkiniz ve '+g+' misafir için malzeme (misafir başına 1 porsiyon):':'İki kişilik toplam malzeme:'),h('ul',null,ing),h('p',{class:'note'},'Yapılışı:'),h('ol',null,(R[m.id]||[]).map(x=>h('li',null,x))));
+  if(openRecipe===key)det.setAttribute('open','');det.addEventListener('toggle',()=>{if(det.open)openRecipe=key;else if(openRecipe===key)openRecipe='';});return det;}
+
+/* Kayıt */
+const chains={};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4000);}
+function save(path,data){if(!db){try{localStorage.setItem('sofra:'+path,JSON.stringify(data));}catch(e){}return;}
+  chains[path]=(chains[path]||Promise.resolve()).then(()=>db.doc(path).set(data)).catch(()=>toast('Kaydedilemedi. Bağlantını kontrol edip tekrar dene.'));}
+let openRecipe='';
+function wk(o){return Object.assign({plan:plan(),checked:(S.week&&S.week.checked)||{},guests:(S.week&&S.week.guests)||{}},o);}
+function gOf(d,slot){return((S.week&&S.week.guests)||{})[d+'-'+slot]||0;}
+function setGuests(d,slot,n){const g=Object.assign({},(S.week&&S.week.guests)||{});if(n>0)g[d+'-'+slot]=Math.min(20,n);else delete g[d+'-'+slot];S.week=wk({guests:g});save('weeks/'+WK,S.week);render();}
+function saveWeek(){S.week=wk({});save('weeks/'+WK,S.week);}
+function setDay(di,day){const np=clone(plan());np[di]=day;S.week=wk({plan:np});save('weeks/'+WK,S.week);render();}
+function randMeal(di,slot,type){const d=plan()[di],l=MEALS.filter(x=>x.t===type&&x.id!==d[slot]&&x.id!==d.o&&x.id!==d.a),nd=Object.assign({},d);nd[slot]=l[Math.floor(Math.random()*l.length)].id;setDay(di,nd);}
+function saveLog(){save('logs/'+TODAY,S.log);}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function cleanSettings(d){const out={people:[]};for(let i=0;i<2;i++){const p=(d&&d.people&&d.people[i])||{},f=DEF.people[i];out.people.push({name:String(p.name||f.name).slice(0,24),kcal:Math.min(6000,Math.max(800,+p.kcal||f.kcal)),protein:Math.min(400,Math.max(20,+p.protein||f.protein))});}return out;}
+function cleanLog(d){const o={p0:[],p1:[]};for(const k of['p0','p1'])if(d&&Array.isArray(d[k]))o[k]=d[k].slice(0,60).map(e=>({n:String(e.n||'').slice(0,80),k:+e.k||0,p:+e.p||0,ref:e.ref?String(e.ref):undefined}));return o;}
+function cleanWeek(d){if(!d||!d.plan)return null;const p={};for(let i=0;i<7;i++){const x=d.plan[i]||{};p[i]={};for(const s of SLOTS){p[i][s[0]]=M[x[s[0]]]&&M[x[s[0]]].t===s[2]?x[s[0]]:MEALS.find(m=>m.t===s[2]).id;}}const g={};if(d.guests&&typeof d.guests==='object')for(const k in d.guests){const n=Math.floor(+d.guests[k]);if(/^[0-6]-[koas]$/.test(k)&&n>0)g[k]=Math.min(20,n);}return{plan:p,checked:d.checked&&typeof d.checked==='object'?clone(d.checked):{},guests:g};}
+
+function cleanPrices(d){const o={p:{},pick:{}};if(d&&d.p)for(const k in d.p){if(!ING[k])continue;const x={};for(const[m]of MK){const v=+(d.p[k]||{})[m];if(v>0&&v<1e6)x[m]=v;}if(Object.keys(x).length)o.p[k]=x;}if(d&&d.pick)for(const k in d.pick)if(ING[k]&&MKN[d.pick[k]])o.pick[k]=d.pick[k];if(d&&typeof d.at==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.at))o.at=d.at;return o;}
+/* Görünümler */
+const main=document.getElementById('main');
+function personSeg(){return h('div',{class:'seg',role:'group','aria-label':'Kişi'},people().map((p,i)=>h('button',{type:'button','aria-pressed':String(S.person===i),onclick:()=>{S.person=i;render();}},p.name)));}
+function meter(label,val,target,unit,cls){const pct=Math.min(100,target?val/target*100:0);return h('div',{class:'meter'},h('div',{class:'top'},h('span',null,label),h('span',null,h('b',null,nf(val)),' / '+nf(target)+' '+unit)),h('div',{class:'bar '+(cls||'')},h('i',{style:'width:'+pct+'%'})));}
+
+function viewToday(){const pi=S.person,pp=people()[pi],d=plan()[TI],info=dayInfo(d)[pi],log=S.log['p'+pi],mult=dayInfo(d).reduce((a,x)=>a+x.s,0);
+  const ek=log.reduce((a,e)=>a+e.k,0),ep=log.reduce((a,e)=>a+e.p,0);
+  const top=h('div',{class:'hero'},h('div',{class:'hero-top'},h('div',null,h('div',{class:'eyebrow'},DAYS[TI]),h('div',{class:'hero-date'},now.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}))),personSeg()),h('div',{class:'stats'},stat('Kalan kalori',Math.max(0,pp.kcal-ek),'kcal',ek,pp.kcal,''),stat('Kalan protein',Math.max(0,pp.protein-ep),'g',ep,pp.protein,'pr')));
+  const pl=h('div',{class:'card'},h('h2',null,'Bugünün planı'),h('button',{type:'button',class:'btn wide',onclick:()=>{const p=plan(),used=new Set();for(let i=0;i<7;i++)if(i!==TI){used.add(p[i].o);used.add(p[i].a);}setDay(TI,genDay(Math.random,people(),used));toast('Bugünün yemekleri rastgele seçildi.');}},'Bugünü rastgele seç'));
+  for(const s of SLOTS){const m=M[d[s[0]]],ref=s[0],done=log.findIndex(e=>e.ref===ref);
+    pl.append(h('div',{class:'row'},h('div',{class:'txt'},h('div',{class:'slot'},s[1]),h('div',{class:'name'},m.n),h('div',{class:'sub'},nf(m.k*info.s)+' kcal · '+nf(m.p*info.s)+' g protein · '+pf(info.s)+' porsiyon'),recipe(m,mult,TI,s[0])),
+      h('div',{class:'acts'},h('button',{type:'button',class:'tick'+(done>=0?' on':''),'aria-pressed':String(done>=0),'aria-label':s[1]+(done>=0?' yendi işaretini kaldır':' yendi olarak işaretle'),onclick:()=>{if(done>=0)log.splice(done,1);else log.push({n:m.n,k:Math.round(m.k*info.s),p:Math.round(m.p*info.s),ref});saveLog();render();}},ic('check')),h('button',{type:'button',class:'icon-btn','aria-label':s[1]+' için rastgele yemek seç',title:'Rastgele değiştir',onclick:()=>randMeal(TI,s[0],s[2])},ic('shuffle')))));}
+  const sel=h('select',{id:'add-meal'},h('option',{value:''},'Listeden seç'),MEALS.map(m=>h('option',{value:m.id},m.n)));
+  const por=h('input',{id:'add-portion',type:'number',min:'0.25',max:'5',step:'0.25',value:'1',inputmode:'decimal'});
+  const cn=h('input',{id:'add-name',type:'text',maxlength:'80',placeholder:'Örn. simit'}),ck=h('input',{id:'add-kcal',type:'number',min:'0',max:'5000',inputmode:'numeric'}),cp=h('input',{id:'add-protein',type:'number',min:'0',max:'300',inputmode:'numeric'});
+  const add=h('form',{class:'card',onsubmit:e=>{e.preventDefault();let en=null;
+      if(sel.value){const m=M[sel.value],q=Math.min(5,Math.max(.25,+por.value||1));en={n:m.n+(q!==1?' ('+pf(q)+' porsiyon)':''),k:Math.round(m.k*q),p:Math.round(m.p*q)};}
+      else if(cn.value.trim()&&+ck.value>0)en={n:cn.value.trim().slice(0,80),k:Math.round(+ck.value),p:Math.round(+cp.value||0)};
+      if(!en){toast('Listeden bir yemek seç ya da ad ve kalori yaz.');return;}
+      log.push(en);saveLog();render();}},
+    h('h2',null,'Plan dışı bir şey ekle'),
+    h('div',{class:'form'},h('label',{class:'full'},'Yemek',sel),h('label',{class:'full'},'Porsiyon',por),
+      h('p',{class:'note full'},'Listede yoksa elle yaz:'),h('label',{class:'full'},'Ad',cn),h('label',null,'Kalori (kcal)',ck),h('label',null,'Protein (g)',cp),
+      h('button',{type:'submit',class:'btn primary full'},pp.name+' için ekle')));
+  const eaten=h('div',{class:'card'},h('h2',null,'Bugün yenenler'));
+  if(!log.length)eaten.append(h('p',{class:'note'},'Henüz kayıt yok. Yediğin öğünün yanındaki daireye dokun ya da yukarıdan ekle.'));
+  log.forEach((e,i)=>eaten.append(h('div',{class:'row'},h('div',{class:'txt'},h('div',{class:'name'},e.n),h('div',{class:'sub'},nf(e.k)+' kcal · '+nf(e.p)+' g protein')),h('button',{type:'button',class:'btn','aria-label':e.n+' kaydını sil',onclick:()=>{log.splice(i,1);saveLog();render();}},'Sil'))));
+  return[top,pl,add,eaten];}
+
+function viewWeek(){const p=plan(),out=[];let okDays=0;for(let d=0;d<7;d++)if(dayInfo(p[d]).every(x=>x.ok))okDays++;
+  out.push(h('div',{class:'card'},h('h2',null,'Haftalık plan'),h('p',{class:'note'},'7 günün '+okDays+'\'inde ikinizin de protein hedefi tutuyor. Porsiyonlar herkesin kalori hedefine göre ayarlanır.'),
+    h('button',{type:'button',class:'btn wide',onclick:()=>{S.week={plan:genPlan(Math.random,people()),checked:{}};save('weeks/'+WK,S.week);render();toast('Yeni plan hazır. Alışveriş listesi de yenilendi.');}},'Haftayı yeniden oluştur')));
+  for(let d=0;d<7;d++){const info=dayInfo(p[d]),c=h('div',{class:'card'+(d===TI?' today':'')},h('h2',null,DAYS[d]+(d===TI?' · bugün':'')));
+    for(const s of SLOTS){const m=M[p[d][s[0]]];c.append(h('div',{class:'row'},h('div',{class:'txt'},h('div',{class:'slot'},s[1]),h('div',{class:'name'},m.n),h('div',{class:'sub'},'1 porsiyon: '+m.k+' kcal · '+m.p+' g protein'),recipe(m,info[0].s+info[1].s,d,s[0])),
+      h('button',{type:'button',class:'icon-btn',title:'Rastgele değiştir','aria-label':DAYS[d]+' '+s[1]+' yemeğini değiştir',onclick:()=>{const l=MEALS.filter(x=>x.t===s[2]&&x.id!==m.id&&x.id!==p[d].o&&x.id!==p[d].a);const np=clone(p);np[d][s[0]]=l[Math.floor(Math.random()*l.length)].id;S.week=wk({plan:np});save('weeks/'+WK,S.week);render();}},ic('shuffle'))));}
+    c.append(h('div',{class:'pls'},people().map((pp,i)=>h('div',{class:'pl'},h('b',null,pp.name),h('span',null,pf(info[i].s)+' porsiyon'),h('span',null,nf(info[i].k)+' kcal'),h('span',{class:info[i].ok?'ok':'low'},nf(info[i].p)+' g protein'+(info[i].ok?', hedef tutuyor':', '+nf(info[i].gap)+' g eksik'))))));
+    out.push(c);}
+  return out;}
+
+/* Marketler ve fiyatlar */
+const MK=[['bim','BİM'],['migros','Migros'],['cagdas','Çağdaş'],['a101','A101'],['carrefour','CarrefourSA']];
+const MKN={};MK.forEach(([m,n])=>MKN[m]=n);
+const PU=k=>k==='ekmek'?['paket (20 dilim)',20]:k==='yumurta'?['30\'lu koli',30]:ING[k][0]==='g'?['kg',1000]:ING[k][0]==='ml'?['litre',1000]:[ING[k][0],1];
+const tl=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
+function shopItems(){const p=plan(),tot={};for(let d=0;d<7;d++){const info=dayInfo(p[d]),mult=info[0].s+info[1].s;for(const s of SLOTS){const m=M[p[d][s[0]]];for(const k in m.i)tot[k]=(tot[k]||0)+m.i[k]*(mult+gOf(d,s[0]));}}
+  return Object.keys(tot).map(k=>{const u=ING[k][0];let q=tot[k],txt;if(u==='g'||u==='ml'){q=Math.ceil(q/50)*50;txt=q>=1000?pf(Math.round(q/100)/10)+(u==='g'?' kg':' L'):q+' '+u;}else{q=Math.ceil(q);txt=q+' '+u;}return{k,q,name:ING[k][2],cat:ING[k][1],txt};});}
+function cost(it,m){const pr=(S.prices.p[it.k]||{})[m];return pr>0?it.q/PU(it.k)[1]*pr:null;}
+function cheapest(it){let b=null,bc=Infinity;for(const[m]of MK){const c=cost(it,m);if(c!=null&&c<bc){bc=c;b=m;}}return b;}
+function assign(it){return S.prices.pick[it.k]||cheapest(it);}
+function savePrices(){save('app/prices',S.prices);}
+function itemRow(it,ch){
+  const cb=h('input',{type:'checkbox',id:'sh-'+it.k});cb.checked=!!ch[it.k];
+  cb.addEventListener('change',()=>{const n=Object.assign({},ch);if(cb.checked)n[it.k]=true;else delete n[it.k];S.week=wk({checked:n});save('weeks/'+WK,S.week);render();});
+  const pr=S.prices.p[it.k]||{},auto=cheapest(it),pu=PU(it.k);
+  const sel=h('select',{id:'mk-'+it.k,'aria-label':it.name+' hangi marketten alınacak'},h('option',{value:''},'Otomatik: '+(auto?'en ucuz '+MKN[auto]:'fiyat girilmedi')),MK.map(([m,n])=>h('option',{value:m},n+(pr[m]>0?' · '+tl(cost(it,m)):''))));
+  sel.value=S.prices.pick[it.k]||'';
+  sel.addEventListener('change',()=>{if(sel.value)S.prices.pick[it.k]=sel.value;else delete S.prices.pick[it.k];savePrices();render();});
+  const ins=MK.map(([m,n])=>h('label',null,n,h('input',{id:'pr-'+it.k+'-'+m,type:'number',min:'0',max:'100000',step:'0.01',inputmode:'decimal',value:pr[m]>0?pr[m]:''})));
+  const form=h('form',{onsubmit:e=>{e.preventDefault();const o={};MK.forEach(([m],i)=>{const v=+ins[i].querySelector('input').value;if(v>0)o[m]=Math.round(v*100)/100;});if(Object.keys(o).length)S.prices.p[it.k]=o;else delete S.prices.p[it.k];savePrices();render();toast(it.name+' fiyatları kaydedildi.');}},
+    h('p',{class:'note'},'1 '+pu[0]+' kaç TL? Bilmediğin marketi boş bırak.'),h('div',{class:'prices'},ins),h('button',{type:'submit',class:'btn primary wide',style:'margin-top:8px'},'Fiyatları kaydet'));
+  const n=Object.keys(pr).length,a=assign(it),c=a?cost(it,a):null;
+  return h('div',{class:'item'},h('label',{class:'check'+(ch[it.k]?' on':''),for:'sh-'+it.k},cb,h('span',null,it.name),h('em',null,it.txt+(c!=null?' · '+tl(c):''))),
+    h('div',{class:'meta'},sel,h('details',null,h('summary',null,n?'Fiyatları düzelt ('+n+' market)':'Fiyat gir'),form)));}
+function viewShop(){const items=shopItems(),ch=(S.week&&S.week.checked)||{},done=items.filter(i=>ch[i.k]).length,out=[];
+  out.push(h('div',{class:'card'},h('h2',null,'Alışveriş listesi'),h('p',{class:'note'},'Bu haftanın planı için iki kişilik toplam'+(Object.keys((S.week&&S.week.guests)||{}).length?', misafirler dahil. ':'. ')+done+' / '+items.length+' alındı.'),
+    h('div',{class:'bar',style:'margin-top:8px'},h('i',{style:'width:'+(items.length?done/items.length*100:0)+'%'})),
+    h('button',{type:'button',class:'btn wide',style:'margin-top:8px',onclick:()=>{const left=items.filter(i=>!ch[i.k]);const gs=S.shopView==='market'?MK.map(([m,n])=>[n,left.filter(i=>assign(i)===m)]).concat([['Market seçilmedi',left.filter(i=>!assign(i))]]):CATS.map(c=>[c,left.filter(i=>i.cat===c)]);
+      const t=gs.filter(g=>g[1].length).map(g=>g[0]+'\n'+g[1].map(i=>'- '+i.name+': '+i.txt).join('\n')).join('\n\n');try{navigator.clipboard.writeText(t).then(()=>toast('Kalan malzemeler kopyalandı.'),()=>toast('Kopyalanamadı.'));}catch(e){toast('Kopyalanamadı.');}}},'Kalanları kopyala')));
+  const tc=h('div',{class:'card'},h('h2',null,'Market karşılaştırması'));
+  const rows=MK.map(([m,n])=>{let t=0,c=0;for(const it of items){const x=cost(it,m);if(x!=null){t+=x;c++;}}return{m,n,t,c};});
+  if(!rows.some(r=>r.c))tc.append(h('p',{class:'note'},'Henüz fiyat girilmedi. Aşağıda her ürünün altındaki Fiyat gir\'e basıp marketteki fiyatı yaz. Sepet toplamları ve en ucuz market önerisi kendiliğinden çıkar; fiyatlar ikiniz için ortak kaydedilir.'));
+  else{const full=rows.filter(r=>r.c===items.length).sort((a,b)=>a.t-b.t)[0];
+    rows.forEach(r=>tc.append(h('div',{class:'tot'+(full&&r.m===full.m?' best':'')},h('span',null,r.n+' ',h('span',{class:'sub'},r.c+' / '+items.length+' ürün fiyatlı')),h('b',null,r.c?tl(r.t):'–'))));
+    let mt=0,mc=0;items.forEach(it=>{const a=assign(it),x=a?cost(it,a):null;if(x!=null){mt+=x;mc++;}});
+    tc.append(h('div',{class:'tot'},h('span',null,'Önerilen dağılımla ',h('span',{class:'sub'},mc+' ürün')),h('b',null,tl(mt))),
+      h('p',{class:'note',style:'margin-top:8px'},'Her toplam yalnızca o markette fiyatı girilmiş ürünleri sayar. Ürün sayıları eşit değilse toplamları birbiriyle kıyaslama.'));}
+  if(S.prices.at)tc.append(h('p',{class:'note',style:'margin-top:8px'},'Fiyatlar '+new Date(S.prices.at+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' tarihinde marketfiyati.org.tr sitesinden, Çankaya Mutlukent çevresindeki marketler için alındı. Her markette bulunan en ucuz ürün esas alındı; Çağdaş bu kaynakta yok.'));
+  out.push(tc);
+  out.push(h('div',{class:'seg',role:'group','aria-label':'Liste düzeni'},[['reyon','Reyona göre'],['market','Markete göre']].map(([v,l])=>h('button',{type:'button','aria-pressed':String(S.shopView===v),onclick:()=>{S.shopView=v;render();}},l))));
+  if(S.shopView==='market'){const gs=MK.map(([m,n])=>[m,n]).concat([[null,'Market seçilmedi']]);
+    for(const[m,n]of gs){const l=items.filter(i=>(assign(i)||null)===m);if(!l.length)continue;let sub=0;l.forEach(i=>{const x=m?cost(i,m):null;if(x!=null)sub+=x;});
+      const card=h('div',{class:'card'},h('h2',null,n+(sub?' · '+tl(sub):'')));l.forEach(it=>card.append(itemRow(it,ch)));out.push(card);}}
+  else for(const c of CATS){const l=items.filter(i=>i.cat===c);if(!l.length)continue;const card=h('div',{class:'card'},h('h2',null,c));l.forEach(it=>card.append(itemRow(it,ch)));out.push(card);}
+  return out;}
+
+function viewSettings(){const f=h('form',{class:'card',onsubmit:e=>{e.preventDefault();const d={people:[0,1].map(i=>({name:f.querySelector('#n'+i).value.trim(),kcal:+f.querySelector('#k'+i).value,protein:+f.querySelector('#p'+i).value}))};S.settings=cleanSettings(d);basePlan=null;save('app/settings',S.settings);render();toast('Hedefler kaydedildi.');}},h('h2',null,'Kişiler ve hedefler'));
+  people().forEach((p,i)=>f.append(h('div',{class:'form',style:'margin-bottom:14px'},h('label',{class:'full'},(i+1)+'. kişinin adı',h('input',{id:'n'+i,type:'text',maxlength:'24',value:p.name,required:true})),h('label',null,'Günlük kalori (kcal)',h('input',{id:'k'+i,type:'number',min:'800',max:'6000',step:'50',value:p.kcal,inputmode:'numeric',required:true})),h('label',null,'Günlük protein (g)',h('input',{id:'p'+i,type:'number',min:'20',max:'400',step:'5',value:p.protein,inputmode:'numeric',required:true})))));
+  f.append(h('button',{type:'submit',class:'btn primary wide'},'Hedefleri kaydet'));
+  return[f,h('div',{class:'card'},h('h2',null,'Bilmen gerekenler'),
+    h('p',{class:'note'},'İlk açılıştaki hedefler örnektir; kendi değerlerinizi yazın. Yemeklerin kalori ve protein değerleri standart ev tariflerine göre yaklaşık tahmindir; pişirme şekli ve gramaj sonucu değiştirir.'),
+    h('p',{class:'note',style:'margin-top:8px'},db?'Plan, alışveriş listesi ve yenenler ortak kaydedilir; aynı linki açan ikiniz de aynısını görürsünüz. Linki başkasıyla paylaşmayın.':'Kayıtlar yalnızca bu telefonda tutuluyor.'))];}
+
+function render(){const v={bugun:viewToday,hafta:viewWeek,alisveris:viewShop,ayarlar:viewSettings}[S.tab]();main.replaceChildren(...v);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.tab===S.tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function busy(){const a=document.activeElement;return a&&main.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.type!=='checkbox';}
+function soft(){if(!busy())render();}
+function route(){const t=location.hash.slice(1);S.tab=['bugun','hafta','alisveris','ayarlar'].includes(t)?t:'bugun';render();window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);route();
+
+/* Ortak kayıt: Supabase */
+const SB={url:'https://klhwbjmyefctiyicgqor.supabase.co',key:'sb_publishable_6FuTpR2brOE7_9Ma7buMkQ_4mUfbOUk'};
+const st=document.getElementById('status');
+function onOnline(ok){st.textContent=ok?'':'Bağlantı yok. Değişiklikler kaydedilmeyebilir.';}
+function sbDb(space){const subs={},last={},pend={};let timer=null,fails=0,kick=null;
+  async function rpc(fn,body){const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http '+r.status);return r.json();}
+  async function pull(){const paths=Object.keys(subs);if(!paths.length)return;
+    try{const rows=await rpc('dt_get',{p_space:space,p_paths:paths});fails=0;const by={};rows.forEach(r=>by[r.path]=r);
+      for(const p of paths){if(pend[p])continue;const r=by[p],sig=r?r.updated_at:'none';if(last[p]===sig)continue;last[p]=sig;subs[p].forEach(cb=>cb({exists:!!r,data:()=>r?r.data:undefined,metadata:{fromCache:false}}));}
+      onOnline(true);}catch(e){if(++fails>=2)onOnline(false);}}
+  function loop(){clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden)await pull();loop();},15000);}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+  return{doc(path){return{
+    set:async data=>{pend[path]=(pend[path]||0)+1;try{const t=await rpc('dt_set',{p_space:space,p_path:path,p_data:data});last[path]=t;}finally{pend[path]--;}},
+    onSnapshot(cb){(subs[path]=subs[path]||[]).push(cb);clearTimeout(kick);kick=setTimeout(()=>{pull();loop();},0);return()=>{};}};}};}
+(()=>{let k=null;try{k=new URLSearchParams(location.search).get('k');if(k)localStorage.setItem('dt:k',k);else k=localStorage.getItem('dt:k');}catch(e){}
+  if(!k||!/^[0-9a-f]{32}$/.test(k)){st.textContent='Bu linkte ev kodu yok; kayıtlar yalnızca bu telefonda tutuluyor. Size gönderilen linki açın.';
+    try{const g=x=>JSON.parse(localStorage.getItem('sofra:'+x)||'null');S.settings=cleanSettings(g('app/settings'));S.week=cleanWeek(g('weeks/'+WK));S.log=cleanLog(g('logs/'+TODAY));S.prices=cleanPrices(g('app/prices'));}catch(e){}basePlan=null;render();return;}
+  db=sbDb(k);
+  db.doc('app/settings').onSnapshot(s=>{S.settings=cleanSettings(s.exists?clone(s.data()):null);basePlan=null;soft();});
+  db.doc('weeks/'+WK).onSnapshot(s=>{S.week=s.exists?cleanWeek(clone(s.data())):null;soft();});
+  db.doc('app/prices').onSnapshot(s=>{S.prices=cleanPrices(s.exists?clone(s.data()):null);soft();});
+  db.doc('logs/'+TODAY).onSnapshot(s=>{S.log=cleanLog(s.exists?clone(s.data()):null);soft();});
+})();
+</script>
+</body>
+</html>
